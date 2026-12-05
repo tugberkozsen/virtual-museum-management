@@ -1,61 +1,40 @@
-🏛️ Virtual Museum Management System
-A robust, multi-tier desktop application built with Java (Swing) and MySQL, designed to manage museum collections, exhibitions, and complex analytical reporting. This project demonstrates high-level software architecture, asynchronous data handling, and relational database management.
+# Virtual Museum Management System
 
-🚀 Key Features
-👨‍💼 Curator Workspace (Operational)
-Artifact Management: Full CRUD operations for museum pieces (Paintings, Sculptures, etc.) with condition tracking and estimated value management.
+A desktop app for managing a museum's collection and exhibitions. Built with Java Swing and MySQL.
 
-Exhibition Planning: Create and schedule exhibitions with automated duration calculation and capacity validation.
+Users log in with a role and get a different screen depending on it:
 
-Smart Data Handling: Advanced sorting algorithms for numerical data (IDs, Years, Prices) that handle different locale formats (US/EU).
+- **Curator**: add, edit and delete artifacts, plan exhibitions (dates, capacity), search and filter the tables.
+- **Admin**: a reporting dashboard with summary numbers (total revenue, ongoing restorations, active users, public collections) and three reports: exhibition revenue, restoration costs and collection performance. Reports can be exported to CSV.
 
-Live Search & Filtering: Instant keyword search and status-based filtering using TableRowSorter.
+The charts are drawn with Java2D, so there is no charting library. Database calls run in `SwingWorker`s so the UI doesn't freeze while a report is loading.
 
-📊 Admin Dashboard (Business Intelligence)
-Strategic Analytics: Real-time tracking of Total Revenue, Active Restorations, and Portfolio Values.
+## Database
 
-Data Visualization: Custom-built Java2D Bar Charts (zero external library dependency) for visual reporting.
+MySQL 8, 8 tables: `User`, `Artist`, `Artifact`, `Collection`, `Exhibition`, `Exhibition_Artifact`, `Ticket`, `Restoration`.
 
-Complex SQL Reporting: Implementation of multi-table JOINs and GROUP BY aggregations to calculate Net Revenue and Collection Performance.
+The report queries are the more interesting part, e.g. net revenue per exhibition (ticket income minus costs) and the latest restoration status of each artifact. They're in [`ReportQueries.java`](main/java/org/museum/dao/ReportQueries.java).
 
-Professional CSV Export: Export analytical reports to CSV with UTF-8 BOM support for perfect Excel compatibility.
+I tested it with a cleaned subset of the MoMA open collection data (around 15k artists and 130k artworks).
 
-🛠️ Tech Stack & Architecture
-Language: Java 17+
+## Project structure
 
-UI Framework: Java Swing / AWT (Custom rendering & Java2D)
+```
+main/java/
+  Main.java
+  DatabaseConnection.java
+  org/museum/
+    dao/     database access (one class per table + reports)
+    model/   Artifact, Exhibition, User
+    ui/      Swing frames and panels
+main/resources/
+  db.properties.example
+```
 
-Database: MySQL 8.0+
+## Running it
 
-Architecture: Layered Architecture with DAO (Data Access Object) Pattern.
+You need Java 17+ and MySQL 8, plus the MySQL Connector/J jar on the classpath.
 
-Concurrency: SwingWorker implementation for asynchronous database I/O, ensuring a "freeze-free" user experience.
-
-📂 Dataset Integration
-This project is tested and compatible with the MoMA (Museum of Modern Art) open-source dataset.
-
-Includes a cleaned subset of 15,000+ artists and 130,000+ artworks.
-
-Optimized SQL import scripts provided in the repository.
-
-⚙️ Installation & Setup
-Database Setup:
-
-Execute the museum_db_backup.sql script in your MySQL Workbench to create the schema and tables.
-
-Configuration:
-
-Update your database credentials in the DatabaseConnection.java or db.properties file.
-
-Run:
-
-Compile and run Main.java.
-
-📊 Database Complexity & SQL Highlights
-The system utilizes advanced relational database concepts:
-
-Foreign Key Constraints: Strict data integrity using ON DELETE CASCADE.
-
-Analytical Queries: Optimized queries for calculating "Net Revenue" by joining ticket sales, exhibition costs, and artifact values.
-
-Scalability: Designed to handle large datasets (like MoMA) without performance degradation.
+1. Create the `museum_db` database and import `museum_db_backup.sql`.
+2. Copy `main/resources/db.properties.example` to `db.properties` in the same folder and fill in your MySQL username and password.
+3. Run `Main.java` from your IDE.

@@ -1,0 +1,11 @@
+# local database settings
+main/resources/db.properties
+
+# build output / IDE
+out/
+target/
+bin/
+*.class
+.idea/
+*.iml
+.vscode/
