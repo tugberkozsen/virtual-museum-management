@@ -2,6 +2,7 @@ package org.museum.dao;
 
 import org.museum.db.DatabaseConnection;
 import org.museum.model.User;
+import org.museum.security.PasswordHasher;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -34,7 +35,7 @@ public class AuthDAO {
                 if (rs.next()) {
                     String storedHash = rs.getString("password_hash");
 
-                    if (storedHash != null && storedHash.equals(password)) {
+                    if (PasswordHasher.verify(password.toCharArray(), storedHash)) {
                         User user = new User();
                         user.setUserId(rs.getInt("user_id"));
                         user.setUsername(rs.getString("username"));
