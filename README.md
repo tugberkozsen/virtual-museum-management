@@ -1,6 +1,6 @@
 # Virtual Museum Management System
 
-A desktop app for managing a museum's collection and exhibitions, built with Java Swing and MySQL. This was my final project for the Advanced Database Management Systems course (BIL546) in my MSc.
+A desktop app for managing a museum's collection and exhibitions, built with Java Swing and MySQL.
 
 Users log in with a role and get a different screen depending on it:
 
